@@ -24,7 +24,7 @@ addForm.addEventListener("submit", (event) => {
         // ----- HOMEWORK - 2 -----
         // Check if the item already exists
 
-        if(toDoListItems.includes(toDoInput.value)) {
+        if (toDoListItems.includes(toDoInput.value)) {
             toDoInput.classList.add("error");
             notificationBox.textContent = toDoInput.value + "already exists."
             return;
@@ -46,12 +46,26 @@ addForm.addEventListener("submit", (event) => {
 });
 
 
+const sortTasksButton = document.getElementById("sortTasks");
+let sortAscending = true;
+sortTasksButton.addEventListener("click", () => {
+    const sortedTasks = [...toDoListItems].sort((a, b) => {
+        if (sortAscending) {
+            return a.localeCompare(b);
+        }
+        return b.localeCompare(a);
+    });
+    sortTasksButton.value = sortAscending ? "Sort Z–A" : "Sort A–Z";
+    sortAscending = !sortAscending;
+    displayTasks(sortedTasks);
+});
+
 
 
 searchBox.addEventListener("keyup", () => {
 
 
-// ----- HOMEWORK - 1 -----
+    // ----- HOMEWORK - 1 -----
 
     // let filteredArray = toDoListItems.filter((item) => {
     //     if (item.toLowerCase().includes(searchBox.value.toLowerCase())) {
@@ -63,10 +77,10 @@ searchBox.addEventListener("keyup", () => {
     // displayTasks(filteredArray);
 
     displayTasks();
-    
+
 });
 
-removeAll.addEventListener("click", ()=>{
+removeAll.addEventListener("click", () => {
     searchBox.value = "";
     displayTasks();
 })
@@ -78,7 +92,7 @@ function displayTasks(taskArray = toDoListItems) {
     toDoList.innerHTML = "";
 
 
-    if(searchBox.value != ""){
+    if (searchBox.value != "") {
         let filteredArray = taskArray.filter((item) => {
             if (item.toLowerCase().includes(searchBox.value.toLowerCase())) {
                 return true;
